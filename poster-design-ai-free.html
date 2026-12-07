@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Webshakti Poster Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Anton&family=Poppins:wght@400;600;800&family=Playfair+Display:wght@700;900&family=Noto+Sans+Devanagari:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14142b;--mute:#6b7185;--line:#e6e8f0;--soft:#f5f6fa;--acc:#0b1f4b;--acc2:#f97316;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:14px;padding-top:env(safe-area-inset-top,0px)}
+.app{display:grid;grid-template-rows:60px 1fr;height:100vh;height:100dvh}
+header{display:flex;align-items:center;gap:14px;padding:0 18px;border-bottom:1px solid var(--line);background:#fff}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),#1d3a8a);color:#f97316;font-weight:800;font-size:19px;display:grid;place-items:center;flex:none;border-bottom:3px solid #f97316}
+.logo small{font-weight:500;color:var(--mute);font-size:12px;margin-left:4px}
+#modal{position:fixed;inset:0;background:#0b1f4b99;display:none;place-items:center;z-index:50;padding:16px}
+.mbox{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:420px}
+.mbox h3{margin:0 0 6px;font-size:17px}
+.sp{flex:1}
+.hsel{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:12.5px;font-weight:500}
+select,input[type=text],input[type=password],textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:13.5px;outline:none}
+select:focus,input[type=text]:focus,input[type=password]:focus,textarea:focus{border-color:var(--acc2);box-shadow:0 0 0 3px #f9731633}
+header select{width:auto;padding:7px 10px}
+button{font:inherit;font-weight:600;font-size:13.5px;border:1px solid transparent;border-radius:10px;padding:10px 14px;cursor:pointer;background:var(--acc);color:#fff}
+button:hover{filter:brightness(1.07)}
+button.alt{background:#fff;color:var(--ink);border-color:var(--line)}
+button.alt:hover{background:var(--soft);filter:none}
+button.sm{padding:8px 8px;font-size:12.5px}
+button.full{width:100%;margin-top:12px}
+button:disabled{opacity:.55;cursor:wait}
+.main{display:grid;grid-template-columns:330px 1fr 290px;min-height:0}
+.side{overflow:auto;background:#fff;min-height:0}
+.left{border-right:1px solid var(--line)}
+.right{border-left:1px solid var(--line);padding:16px}
+.tabs{display:flex;gap:4px;padding:10px 12px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+.tabbtn{background:transparent;color:var(--mute);border:0;border-radius:8px 8px 0 0;padding:10px 12px;border-bottom:2px solid transparent;font-weight:600}
+.tabbtn.on{color:var(--acc);border-bottom-color:var(--acc)}
+.tabbtn:hover{filter:none;color:var(--ink)}
+.pane{display:none;padding:16px}
+.pane.on{display:block}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 12px;font-weight:700}
+label{display:block;font-size:12px;font-weight:600;color:var(--mute);margin:14px 0 5px}
+textarea{min-height:96px;resize:vertical}
+input[type=color]{width:100%;height:38px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:3px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+input[type=file]{font-size:12.5px;width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;background:var(--soft);color:var(--ink);border:1px solid var(--line);font-size:12.5px}
+.tile b{font-size:22px;line-height:1}
+.exs{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.ex{background:var(--soft);color:var(--ink);border:1px solid var(--line);text-align:left;font-weight:500;font-size:12.5px;line-height:1.4;padding:8px 10px}
+.hint{font-size:12.5px;color:var(--mute);line-height:1.5}
+.wsw{position:relative;min-height:0;min-width:0;background:#eef0f6}
+#work{position:absolute;inset:0;overflow:auto;display:flex;padding:48px;background-image:radial-gradient(#cdd1df 1px,transparent 1px);background-size:20px 20px}
+#empty{margin:auto;text-align:center;max-width:360px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px 28px;box-shadow:0 10px 30px #1b1b4010}
+#empty .mark{margin:0 auto 14px;width:52px;height:52px;border-radius:14px;font-size:28px}
+#empty h3{margin:0 0 6px;font-size:18px}
+#empty p{margin:0;color:var(--mute);line-height:1.55;font-size:13.5px}
+#box{position:relative;flex:none;margin:auto}
+#scaler{position:absolute;left:0;top:0;transform-origin:0 0;box-shadow:0 12px 40px #1b1b4033}
+#stage{position:relative;overflow:hidden;background:#fff}
+#status{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#14142bee;color:#fff;font-size:12.5px;padding:8px 16px;border-radius:99px;max-width:90%;display:none;z-index:3}
+#status.err{background:#dc2626}
+.layer{position:absolute;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
+.layer svg{display:block}
+.layer img{display:block;width:100%;height:100%;pointer-events:none}
+#sel{position:absolute;display:none;pointer-events:none;border:calc(2px*var(--k,1)) solid #f97316}
+#sel .h{position:absolute;width:calc(22px*var(--k,1));height:calc(22px*var(--k,1));background:#fff;border:calc(2px*var(--k,1)) solid #f97316;border-radius:50%;pointer-events:auto;touch-action:none}
+#sel .rot{left:50%;top:calc(-44px*var(--k,1));margin-left:calc(-11px*var(--k,1));cursor:grab;background:#f97316}
+#sel [data-h=nw]{left:calc(-11px*var(--k,1));top:calc(-11px*var(--k,1));cursor:nwse-resize}
+#sel [data-h=ne]{right:calc(-11px*var(--k,1));top:calc(-11px*var(--k,1));cursor:nesw-resize}
+#sel [data-h=sw]{left:calc(-11px*var(--k,1));bottom:calc(-11px*var(--k,1));cursor:nesw-resize}
+#sel [data-h=se]{right:calc(-11px*var(--k,1));bottom:calc(-11px*var(--k,1));cursor:nwse-resize}
+@media(max-width:900px){
+  .app{display:block;height:auto}
+  header{flex-wrap:wrap;height:auto;padding:10px 12px}
+  .main{display:flex;flex-direction:column}
+  .wsw{order:1;height:70vh}
+  .left{order:2;border:0;border-top:1px solid var(--line)}
+  .right{order:3;border:0;border-top:1px solid var(--line)}
+  #work{padding:28px 16px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo"><div class="mark">W</div><span>Webshakti <small>Poster Studio</small></span></div>
+    <div class="sp"></div>
+    <div class="hsel">Canvas
+      <select id="size"><option value="1080x1080">Post · 1080×1080</option><option value="1080x1350" selected>Portrait · 1080×1350</option><option value="1080x1920">Story · 1080×1920</option></select>
+    </div>
+    <button class="alt" id="gear">⚙ API key</button>
+    <button class="alt" id="undo">↶ Undo</button>
+    <button id="dl">⬇ Download PNG</button>
+  </header>
+  <div class="main">
+    <aside class="side left">
+      <div class="tabs"><button class="tabbtn on" data-p="p1">Create</button><button class="tabbtn" data-p="p2">Add</button><button class="tabbtn" data-p="p3">AI Edit</button></div>
+      <div class="pane on" id="p1">
+        <h2>Generate with AI</h2>
+        <label style="margin-top:0">Describe your poster</label>
+        <textarea id="prompt" placeholder="Fortuner on rent poster, Kota fort background, purple theme"></textarea>
+        <div class="exs">
+          <button class="ex">Vishal Car Rental Fortuner poster, Kota background, purple theme</button>
+          <button class="ex">Bridal makeup offer poster for a beauty salon in Kota, pink and gold theme</button>
+          <button class="ex">Mehndi artist booking poster, Jabalpur, green and gold theme</button>
+        </div>
+        <div class="row"><div><label>Language</label><select id="lang"><option>English</option><option>Hindi</option><option>Hinglish</option></select></div><div></div></div>
+        <label>Business name / phone (optional)</label>
+        <input type="text" id="brand" placeholder="Your business name • 9XXXXXXXXX">
+        <label>Logo (optional)</label>
+        <input type="file" id="logo" accept="image/*">
+        <button class="full" id="gen">✨ Generate design</button>
+        <button class="alt full" id="blank">Start with a blank canvas</button>
+      </div>
+      <div class="pane" id="p2">
+        <h2>Add elements</h2>
+        <div class="tiles">
+          <button class="tile" id="aT"><b>T</b>Text</button>
+          <button class="tile" id="aI"><b>🖼</b>Image</button>
+          <button class="tile" id="aR"><b>▭</b>Rectangle</button>
+          <button class="tile" id="aC"><b>●</b>Circle</button>
+        </div>
+        <input type="file" id="addimg" accept="image/*" style="display:none">
+        <p class="hint" style="margin-top:14px">Tip: add an image, then use <b>Fill canvas</b> and <b>Send to back</b> to make it your background.</p>
+      </div>
+      <div class="pane" id="p3">
+        <h2>Edit with AI</h2>
+        <p class="hint" id="tweakhint">Generate a design first, then describe changes here.</p>
+        <div id="tweakbox" style="display:none">
+          <label style="margin-top:0">What should change?</label>
+          <input type="text" id="tweak2" placeholder="Make it red, remove the price…">
+          <button class="full" id="edit">Apply AI changes</button>
+          <p class="hint" style="margin-top:10px">This rebuilds the poster, so manual edits are replaced. Images you added are kept.</p>
+        </div>
+      </div>
+    </aside>
+    <main class="wsw">
+      <div id="work">
+        <div id="empty"><div class="mark">W</div><h3>Create your first poster</h3><p>Describe your poster in the Create tab and AI will design it. Or start from a blank canvas. Then move, resize and edit every element.</p></div>
+        <div id="box"><div id="scaler" style="display:none"><div id="stage"></div><div id="sel"><div class="h" data-h="nw"></div><div class="h" data-h="ne"></div><div class="h" data-h="sw"></div><div class="h" data-h="se"></div><div class="h rot"></div></div></div></div>
+      </div>
+      <div id="status"></div>
+    </main>
+    <aside class="side right">
+      <h2>Properties</h2>
+      <div id="props"><div class="hint">Select any element on the canvas. Drag to move, use the corner handles to resize and the top handle to rotate. Shortcuts: arrow keys, Delete, Ctrl+Z.</div></div>
+    </aside>
+  </div>
+</div>
+<div id="modal"><div class="mbox"><h3>Gemini API key</h3><p class="hint">Saved only in this browser. Get a free key at aistudio.google.com → Get API key.</p>
+<label>API key</label><input type="password" id="keyin" placeholder="Paste your key" autocomplete="off">
+<label>Model</label><input type="text" id="modelin">
+<div class="row" style="margin-top:16px"><button class="alt" id="mclose">Cancel</button><button id="msave">Save</button></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let logoURL="",cur=null,W=1080,H=1350,S=1,layers=[],sel=null,hist=[],uid=0;
+const ls={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const DEFAULT_MODEL="gemini-3.5-flash-lite";
+function openKey(){$("keyin").value=ls.get("wsp_key","");$("modelin").value=ls.get("wsp_model",DEFAULT_MODEL);$("modal").style.display="grid"}
+$("gear").onclick=openKey;$("mclose").onclick=()=>{$("modal").style.display="none"};
+$("msave").onclick=()=>{ls.set("wsp_key",$("keyin").value.trim());ls.set("wsp_model",$("modelin").value.trim()||DEFAULT_MODEL);$("modal").style.display="none";status("Settings saved.")};
+const sample={json:async function(input){
+  const key=ls.get("wsp_key",""),model=ls.get("wsp_model",DEFAULT_MODEL);
+  if(!key){openKey();throw{message:"Add your Gemini API key first."}}
+  const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{method:"POST",
+    headers:{"Content-Type":"application/json","x-goog-api-key":key},
+    body:JSON.stringify({systemInstruction:{parts:[{text:"You are a poster copywriter and colour designer. Reply with ONLY one valid JSON object, no markdown, no explanation."}]},
+      contents:[{role:"user",parts:[{text:input}]}],generationConfig:{responseMimeType:"application/json",maxOutputTokens:4096,temperature:.8}})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw{message:(j.error&&j.error.message)||("API error "+r.status)};
+  const t=((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).map(p=>p.text||"").join("");
+  const a=t.indexOf("{"),b=t.lastIndexOf("}");
+  if(a<0||b<0)throw{message:"The AI did not return JSON. Try again."};
+  try{return JSON.parse(t.slice(a,b+1))}catch(e){throw{message:"The AI reply was invalid. Try again."}}
+}};
+function status(t,err){const s=$("status");s.textContent=t;s.className=err?"err":"";s.style.display=t?"block":"none";clearTimeout(status.t);if(t&&!/…$/.test(t))status.t=setTimeout(()=>{s.style.display="none"},5000)}
+const hex=(c,d)=>/^#[0-9a-f]{6}$/i.test(c||"")?c:d;
+const L=id=>layers.find(l=>l.id===id);
+const elOf=l=>l&&$("stage").querySelector('[data-id="'+l.id+'"]');
+const nid=()=>"l"+(++uid);
+const cl=l=>({...l,pad:l.pad&&[...l.pad]});
+const bR=v=>typeof v==="number"?v+"px":(v||"0");
+function tw(t,fs,fw,ff){const c=tw.c||(tw.c=document.createElement("canvas").getContext("2d"));c.font=fw+" "+fs+"px "+ff;return c.measureText(t).width}
+const T=o=>({id:nid(),type:"text",x:0,y:0,w:null,fs:40,color:"#ffffff",ff:"Poppins",fw:600,align:"left",lh:1.2,rot:0,op:1,t:"",...o});
+const R=o=>({id:nid(),type:"shape",x:0,y:0,w:100,h:100,fill:"#ffffff",br:0,rot:0,op:1,...o});
+const V=o=>({id:nid(),type:"svg",x:0,y:0,w:100,h:100,rot:0,op:1,...o});
+const I=o=>({id:nid(),type:"img",x:0,y:0,w:100,h:100,rot:0,op:1,br:0,...o});
+
+const SCHEMA=`Return ONLY a JSON object (no markdown) with keys:
+{"tag":"short pill text, max 28 chars, e.g. CAR ON RENT • KOTA",
+"line1":"headline line 1, max 12 chars, UPPERCASE",
+"line2":"headline line 2 (highlighted, accent colour), max 12 chars, UPPERCASE",
+"sub":"one catchy sentence, max 70 chars",
+"chips":["3-4 short features, max 16 chars each"],
+"price":"only if user gave a price, e.g. 3500 else empty","priceNote":"e.g. per day / starting from, else empty",
+"cta":"button text max 22 chars, e.g. Book Now","phone":"only if the user gave one, else empty","brand":"business name",
+"city":"one of: fort, palace, temple, city, none  (none when no landmark fits; fort for Kota/Chittor/Jodhpur/Amer, palace for Jaipur/Udaipur, temple for religious trips, city otherwise)",
+"vehicle":"suv | sedan | mpv | none  (use none when the poster is not about a car, taxi or vehicle)",
+"palette":{"bg1":"#hex dark rich colour from the theme","bg2":"#hex even darker","accent":"#hex bright accent that pops on bg1","text":"#hex near-white","car":"#hex car body colour (light/white/silver or theme tint)"}}
+Write the text in the requested language. Never invent phone numbers or prices.`;
+
+function skyline(kind,c){
+  let p="";const w=1080;
+  if(kind==="fort"){
+    p+=`<rect x="0" y="150" width="${w}" height="110" fill="${c}"/>`;
+    for(let x=0;x<w;x+=36)p+=`<rect x="${x}" y="132" width="22" height="20" fill="${c}"/>`;
+    [[180,90],[540,130],[900,90]].forEach(([x,r])=>{p+=`<rect x="${x-r/2}" y="${100-r/3}" width="${r}" height="${160+r/3}" fill="${c}"/>`;
+      for(let k=0;k<4;k++)p+=`<rect x="${x-r/2+k*r/4}" y="${88-r/3}" width="${r/6}" height="16" fill="${c}"/>`;
+      p+=`<path d="M${x-r/2+6} ${100-r/3} Q${x} ${20-r/2} ${x+r/2-6} ${100-r/3}Z" fill="${c}"/>`});
+  }else if(kind==="palace"){
+    [[0,240,150],[1,200,110],[2,160,70],[3,120,30]].forEach(([i,ww,y])=>{p+=`<rect x="${540-ww}" y="${y}" width="${ww*2}" height="${260-y}" fill="${c}"/>`;
+      for(let x=540-ww+10;x<540+ww-10;x+=26)p+=`<circle cx="${x}" cy="${y}" r="9" fill="${c}"/>`});
+    p+=`<rect x="0" y="190" width="300" height="70" fill="${c}"/><rect x="780" y="190" width="300" height="70" fill="${c}"/>`;
+  }else if(kind==="temple"){
+    [[200,150],[540,230],[880,150]].forEach(([x,h])=>{p+=`<path d="M${x-70} 260 L${x-50} ${260-h*.55} Q${x} ${260-h*1.2} ${x+50} ${260-h*.55} L${x+70} 260Z" fill="${c}"/><rect x="${x-2}" y="${260-h*1.2-30}" width="4" height="34" fill="${c}"/>`});
+    p+=`<rect x="0" y="225" width="${w}" height="35" fill="${c}"/>`;
+  }else{
+    let x=0,i=0;while(x<w){const bw=50+(i*37%60),bh=70+(i*53%150);p+=`<rect x="${x}" y="${260-bh}" width="${bw}" height="${bh}" fill="${c}"/>`;x+=bw+6;i++}
+  }
+  return `<svg viewBox="0 0 1080 260" width="100%" height="100%" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">${p}</svg>`;
+}
+function car(v,body,dark){
+  const roof={suv:"M30 150 L40 122 Q52 106 92 100 L150 58 Q165 48 192 48 L385 48 Q412 48 432 68 L478 100 Q540 106 560 124 L570 150 L570 168 L30 168Z",
+    sedan:"M30 152 L45 126 Q60 112 112 108 L190 68 Q205 58 232 58 L360 58 Q388 58 408 78 L442 108 Q520 112 555 130 L570 152 L570 168 L30 168Z",
+    mpv:"M30 150 L36 118 Q46 100 90 96 L130 50 Q142 42 170 42 L430 42 Q452 42 466 62 L486 98 Q545 104 562 124 L570 150 L570 168 L30 168Z"}[v]||"";
+  const win={suv:["M165 62 L192 60 L192 98 L122 98Z","M206 60 L300 60 L300 98 L206 98Z","M314 60 L388 60 Q402 60 414 78 L428 98 L314 98Z"],
+    sedan:["M200 72 L228 68 L228 106 L130 106Z","M242 68 L350 68 L350 106 L242 106Z","M364 68 Q386 68 400 84 L424 106 L364 106Z"],
+    mpv:["M142 56 L172 54 L172 94 L108 94Z","M186 54 L300 54 L300 94 L186 94Z","M314 54 L424 54 Q440 54 450 70 L466 94 L314 94Z"]}[v]||[];
+  const wheel=cx=>`<circle cx="${cx}" cy="168" r="40" fill="#111"/><circle cx="${cx}" cy="168" r="24" fill="#c9ccd6"/><circle cx="${cx}" cy="168" r="8" fill="#555"/>`;
+  return `<svg viewBox="0 0 600 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${body}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs>
+  <ellipse cx="300" cy="206" rx="285" ry="12" fill="#000" opacity=".35"/>
+  <path d="${roof}" fill="url(#cg)"/>${win.map(d=>`<path d="${d}" fill="#1b2433" opacity=".92"/>`).join("")}
+  <rect x="30" y="140" width="540" height="6" fill="#000" opacity=".18"/><rect x="545" y="118" width="22" height="12" rx="4" fill="#fff6c8"/><rect x="33" y="126" width="16" height="10" rx="3" fill="#ff4b4b"/>
+  ${wheel(135)}${wheel(470)}</svg>`;
+}
+
+
+
+function buildLayers(d){
+  const p=d.palette||{},bg1=hex(p.bg1,"#2e1065"),bg2=hex(p.bg2,"#12062b"),ac=hex(p.accent,"#fbbf24"),tx=hex(p.text,"#ffffff"),cb=hex(p.car,"#f5f5f7");
+  const fh=W*.12,rh=W*.055,m=W*.065,o=[];
+  o.push(R({locked:1,x:0,y:0,w:W,h:H,fill:"linear-gradient(165deg,"+bg1+","+bg2+")"}));
+  o.push(R({x:W*.35,y:H-fh-rh-W*.95,w:W*.85,h:W*.85,br:"50%",fill:ac,op:.16}));
+  o.push(R({x:W*.55,y:-W*.15,w:W*.5,h:W*.5,br:"50%",fill:ac,op:.1}));
+  const sh=W*260/1080;
+  if(d.city!=="none")o.push(V({x:0,y:H-fh-rh+2-sh,w:W,h:sh,op:.38,html:skyline(d.city,tx)}));
+  o.push(R({x:0,y:H-fh-rh,w:W,h:rh,fill:"#0b0b12"}));
+  o.push(R({x:0,y:H-fh-W*.006,w:W,h:W*.006,fill:ac,op:.9}));
+  const ch=W*.74*220/600;
+  if(d.vehicle!=="none")o.push(V({x:W*.02,y:H-(fh+rh*.5-W*.02)-ch,w:W*.74,h:ch,html:car(d.vehicle,cb,"#9aa0b4")}));
+  const tf=W*.026;
+  o.push(T({t:d.tag||"",x:m,y:W*.06,fs:tf,fw:800,color:bg2,bg:ac,br:999,pad:[W*.03,W*.014],lh:1.3}));
+  if(logoURL)o.push(I({user:0,src:logoURL,fit:"contain",x:W-m-W*.25,y:W*.05,w:W*.25,h:W*.09,br:W*.01}));
+  const l1=d.line1||"",l2=d.line2||"",mx=Math.max(l1.length,l2.length,6),fs=Math.min(W*.16,W*.9/(mx*.47)),hy=W*.152;
+  o.push(T({t:l1,x:m,y:hy,fs,ff:"Anton",fw:400,color:tx,lh:1.02}));
+  o.push(T({t:l2,x:m,y:hy+fs*1.02,fs,ff:"Anton",fw:400,color:ac,lh:1.02}));
+  const sf=W*.033,sy=hy+fs*2.04+W*.02,lines=Math.max(1,Math.ceil(tw(d.sub||"",sf,400,"Poppins")/(W*.76)));
+  o.push(T({t:d.sub||"",x:m,y:sy,w:W*.8,fs:sf,fw:400,color:tx,op:.92,lh:1.35}));
+  let cx=m,cy=sy+lines*sf*1.35+W*.03;const cf=W*.026,px=W*.026,py=W*.012,rowH=cf*1.3+2*py+4+W*.014;
+  (d.chips||[]).slice(0,4).forEach(c=>{const t="✔ "+c,w=tw(t,cf,600,"Poppins")+2*px+6;
+    if(cx+w>W-m){cx=m;cy+=rowH}
+    o.push(T({t,x:cx,y:cy,fs:cf,color:tx,bg:"rgba(255,255,255,.08)",bc:ac,bw:2,br:999,pad:[px,py],lh:1.3}));cx+=w+W*.012});
+  if(d.price){const sz=W*.22,x0=W-W*.045-sz,y0=H-(fh+rh+W*.2)-sz;
+    o.push(R({x:x0,y:y0,w:sz,h:sz,br:"50%",fill:ac,rot:-8}));
+    o.push(T({t:d.priceNote||"starting",x:x0,y:y0+sz*.27,w:sz,align:"center",fs:W*.022,color:bg2,rot:-8}));
+    o.push(T({t:"₹"+d.price,x:x0,y:y0+sz*.27+W*.04,w:sz,align:"center",fs:W*.062,ff:"Anton",fw:400,color:bg2,lh:1.05,rot:-8}))}
+  o.push(R({x:0,y:H-fh,w:W,h:fh,fill:ac}));
+  const bf=W*.036,pf=W*.03,blk=bf*1.3+(d.phone?pf*1.3:0);
+  o.push(T({t:d.brand||"",x:m,y:H-fh+(fh-blk)/2,fs:bf,fw:800,color:bg2,lh:1.3}));
+  if(d.phone)o.push(T({t:"📞 "+d.phone,x:m,y:H-fh+(fh-blk)/2+bf*1.3,fs:pf,color:bg2,lh:1.3}));
+  const cf2=W*.03,ct=(d.cta||"Book Now")+" ›",cw=tw(ct,cf2,800,"Poppins")+W*.08;
+  o.push(T({t:ct,x:W-m-cw,y:H-fh+(fh-(cf2*1.3+W*.04))/2,fs:cf2,fw:800,color:tx,bg:bg2,br:999,pad:[W*.04,W*.02],lh:1.3}));
+  return o;
+}
+
+function apply(el,l){
+  const s=el.style;s.left=l.x+"px";s.top=l.y+"px";s.opacity=l.op;s.transform=l.rot?"rotate("+l.rot+"deg)":"";s.pointerEvents=l.locked?"none":"auto";
+  if(l.type==="text"){
+    s.width=l.w?l.w+"px":"max-content";s.fontSize=l.fs+"px";s.fontFamily="'"+l.ff+"','Noto Sans Devanagari',sans-serif";s.fontWeight=l.fw;s.color=l.color;s.textAlign=l.align;s.lineHeight=l.lh;s.whiteSpace="pre-wrap";
+    s.background=l.bg||"none";s.border=l.bw?l.bw+"px solid "+l.bc:"0";s.borderRadius=bR(l.br);s.padding=l.pad?l.pad[1]+"px "+l.pad[0]+"px":"0";s.boxSizing="border-box";
+    if(el.textContent!==l.t)el.textContent=l.t;
+  }else{
+    s.width=l.w+"px";s.height=l.h+"px";
+    if(l.type==="shape"){s.background=l.fill;s.borderRadius=bR(l.br)}
+    if(l.type==="img"){s.borderRadius=bR(l.br);s.overflow="hidden";const im=el.firstChild;if(im)im.style.objectFit=l.fit||"cover"}
+  }
+}
+function mk(l){
+  const el=document.createElement("div");el.className="layer";el.dataset.id=l.id;
+  if(l.type==="img"){const im=new Image();im.src=l.src;im.draggable=false;el.appendChild(im)}
+  if(l.type==="svg")el.innerHTML=l.html;
+  apply(el,l);return el;
+}
+function paint(){
+  const st=$("stage");st.innerHTML="";st.style.width=W+"px";st.style.height=H+"px";
+  layers.forEach(l=>st.appendChild(mk(l)));
+  $("empty").style.display="none";$("scaler").style.display="block";$("tweakbox").style.display=cur?"block":"none";$("tweakhint").style.display=cur?"none":"block";
+  fit();placeSel();
+}
+function place(l){const e=elOf(l);if(e)apply(e,l)}
+function fit(){const wk=$("work"),aw=Math.max(200,wk.clientWidth-96),ah=innerWidth>900?Math.max(200,wk.clientHeight-96):1e9;S=Math.min(1,aw/W,ah/H);const sc=$("scaler");sc.style.transform="scale("+S+")";sc.style.width=W+"px";sc.style.setProperty("--k",1/S);$("box").style.width=(W*S)+"px";$("box").style.height=(H*S)+"px";placeSel()}
+addEventListener("resize",fit);
+function placeSel(){
+  const s=$("sel"),l=L(sel),e=elOf(l);
+  if(!l||!e){s.style.display="none";return}
+  s.style.display="block";s.style.left=l.x+"px";s.style.top=l.y+"px";s.style.width=e.offsetWidth+"px";s.style.height=e.offsetHeight+"px";s.style.transform=l.rot?"rotate("+l.rot+"deg)":"";
+}
+function commit(){hist.push(layers.map(cl));if(hist.length>40)hist.shift()}
+function select(id){const ch=sel!==id;sel=id;placeSel();if(ch)panel()}
+function drag(e,mv,end){
+  e.preventDefault();e.stopPropagation();
+  const m=ev=>mv(ev),u=()=>{removeEventListener("pointermove",m);removeEventListener("pointerup",u);removeEventListener("pointercancel",u);end&&end()};
+  addEventListener("pointermove",m);addEventListener("pointerup",u);addEventListener("pointercancel",u);
+}
+$("work").addEventListener("pointerdown",e=>{
+  if(e.target.closest("#sel"))return;
+  const el=e.target.closest(".layer");
+  if(!el){select(null);return}
+  const l=L(el.dataset.id);select(l.id);
+  const sx=e.clientX,sy=e.clientY,x0=l.x,y0=l.y;let moved=false;
+  drag(e,ev=>{const dx=(ev.clientX-sx)/S,dy=(ev.clientY-sy)/S;if(!moved&&Math.hypot(dx,dy)*S<3)return;moved=true;l.x=x0+dx;l.y=y0+dy;place(l);placeSel()},()=>{if(moved)commit()});
+});
+document.querySelectorAll("#sel .h").forEach(h=>h.addEventListener("pointerdown",e=>{
+  const l=L(sel),el=elOf(l);if(!l)return;
+  if(h.classList.contains("rot")){
+    const r=$("sel").getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    drag(e,ev=>{let a=Math.atan2(ev.clientY-cy,ev.clientX-cx)*180/Math.PI+90;a=Math.round(a);if(Math.abs(a)<4||Math.abs(a-360)<4)a=0;l.rot=a;place(l);placeSel()},commit);return;
+  }
+  const dir=h.dataset.h,w0=el.offsetWidth,h0=el.offsetHeight,x0=l.x,y0=l.y,fs0=l.fs,pad0=l.pad&&[...l.pad],bw0=l.bw,sx=e.clientX,sy=e.clientY;
+  const left=dir[1]==="w",top=dir[0]==="n",lock=l.type!=="shape";
+  drag(e,ev=>{
+    const dx=(ev.clientX-sx)/S,dy=(ev.clientY-sy)/S;
+    const nw=Math.max(24,w0+(left?-dx:dx));let nh,k=nw/w0;
+    nh=lock?h0*k:Math.max(24,h0+(top?-dy:dy));
+    l.x=left?x0+w0-nw:x0;l.y=top?y0+h0-nh:y0;
+    if(l.type==="text"){l.fs=fs0*k;l.w=nw;if(pad0)l.pad=pad0.map(v=>v*k);if(bw0)l.bw=Math.max(1,bw0*k)}else{l.w=nw;l.h=nh}
+    place(l);placeSel();
+  },commit);
+}));
+
+function panel(){
+  const p=$("props"),l=L(sel);
+  if(!l){
+    const b=layers[0];
+    p.innerHTML='<div class="hint">Select any element on the canvas. Drag to move, use the corner handles to resize and the top handle to rotate. Shortcuts: arrow keys, Delete, Ctrl+Z.</div>'+(b&&b.locked?'<div class="row"><div><label>Background colour</label><input type="color" id="pbg" value="'+hex(b.fill,"#1e1b4b")+'"></div></div>':"");
+    const e=$("pbg");if(e){e.oninput=()=>{b.fill=e.value;place(b)};e.onchange=commit}return;
+  }
+  let h="";
+  if(l.type==="text"){
+    h+='<label>Text</label><textarea id="ptext">'+l.t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</textarea>';
+    h+='<div class="row"><div><label>Size</label><input type="range" id="pfs" min="10" max="300" value="'+Math.round(l.fs)+'"></div><div><label>Colour</label><input type="color" id="pcol" value="'+hex(l.color,"#ffffff")+'"></div></div>';
+    h+='<div class="row"><div><label>Font</label><select id="pff">'+["Poppins","Anton","Playfair Display","Noto Sans Devanagari"].map(f=>'<option'+(f===l.ff?" selected":"")+'>'+f+'</option>').join("")+'</select></div><div><label>Align</label><select id="pal">'+["left","center","right"].map(f=>'<option'+(f===l.align?" selected":"")+'>'+f+'</option>').join("")+'</select></div></div>';
+    h+='<div class="row"><div><label>Bold</label><select id="pfw"><option value="400"'+(l.fw<600?" selected":"")+'>Normal</option><option value="600"'+(l.fw==600?" selected":"")+'>Semi</option><option value="800"'+(l.fw>=800?" selected":"")+'>Bold</option></select></div><div><label>Text background</label><input type="color" id="pbgc" value="'+hex(l.bg,"#000000")+'"></div></div><button class="alt sm" data-a="nobg" style="margin-top:8px">Remove text background</button>';
+  }
+  if(l.type==="shape")h+='<div class="row"><div><label>Colour</label><input type="color" id="pfill" value="'+hex(l.fill,"#fbbf24")+'"></div><div><label>Shape</label><select id="pbr"><option value="0">Square</option><option value="40">Rounded</option><option value="50%">Circle</option></select></div></div>';
+  if(l.type==="img")h+='<label>Corners</label><select id="pbr"><option value="0">Square</option><option value="40">Rounded</option><option value="50%">Circle</option></select>';
+  h+='<label>Opacity</label><input type="range" id="pop" min="5" max="100" value="'+Math.round(l.op*100)+'">';
+  h+='<div class="g"><button class="alt sm" data-a="dup">Duplicate</button><button class="alt sm" data-a="del">Delete</button><button class="alt sm" data-a="up">Forward</button><button class="alt sm" data-a="down">Backward</button><button class="alt sm" data-a="back">Send to back</button>'+(l.type==="img"?'<button class="alt sm" data-a="fill">Fill canvas</button>':'')+'</div>';
+  p.innerHTML=h;
+  const B=(id,fn)=>{const e=$(id);if(!e)return;e.oninput=()=>{fn(e.value);place(l);placeSel()};e.onchange=commit};
+  B("ptext",v=>{l.t=v});B("pfs",v=>{l.fs=+v});B("pcol",v=>{l.color=v});B("pff",v=>{l.ff=v});B("pal",v=>{l.align=v;if(!l.w)l.w=elOf(l).offsetWidth});B("pfw",v=>{l.fw=+v});B("pbgc",v=>{l.bg=v;if(!l.pad)l.pad=[W*.02,W*.01]});
+  B("pfill",v=>{l.fill=v});B("pop",v=>{l.op=v/100});
+  const br=$("pbr");if(br){br.value=String(l.br||0);br.onchange=()=>{l.br=br.value==="50%"?"50%":+br.value;place(l);placeSel();commit()}}
+}
+$("props").addEventListener("click",e=>{
+  const a=e.target.dataset.a;if(!a)return;const l=L(sel);if(!l)return;const i=layers.indexOf(l);
+  if(a==="nobg"){l.bg="";l.bw=0}
+  if(a==="del"){layers.splice(i,1);sel=null}
+  if(a==="dup"){const c={...cl(l),id:nid(),x:l.x+30,y:l.y+30};layers.push(c);sel=c.id}
+  if(a==="up"&&i<layers.length-1){layers.splice(i,1);layers.splice(i+1,0,l)}
+  if(a==="down"&&i>1){layers.splice(i,1);layers.splice(i-1,0,l)}
+  if(a==="back"&&i>1){layers.splice(i,1);layers.splice(1,0,l)}
+  if(a==="fill"){l.x=0;l.y=0;l.w=W;l.h=H;l.fit="cover"}
+  commit();paint();panel();
+});
+document.addEventListener("dblclick",e=>{if(e.target.closest(".layer")&&$("ptext"))$("ptext").focus()});
+document.addEventListener("keydown",e=>{
+  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+  if((e.ctrlKey||e.metaKey)&&e.key==="z"){e.preventDefault();undo();return}
+  const l=L(sel);if(!l)return;
+  if(e.key==="Delete"||e.key==="Backspace"){layers.splice(layers.indexOf(l),1);sel=null;commit();paint();panel();return}
+  const d=e.shiftKey?10:1,mv={ArrowLeft:[-d,0],ArrowRight:[d,0],ArrowUp:[0,-d],ArrowDown:[0,d]}[e.key];
+  if(mv){e.preventDefault();l.x+=mv[0];l.y+=mv[1];place(l);placeSel();commit()}
+});
+function undo(){if(hist.length<2)return;hist.pop();layers=hist[hist.length-1].map(cl);if(!L(sel))sel=null;paint();panel()}
+$("undo").onclick=undo;
+const acc=()=>hex((cur&&cur.palette||{}).accent,"#fbbf24");
+function ensure(){if(!layers.length){[W,H]=$("size").value.split("x").map(Number);layers=[R({locked:1,x:0,y:0,w:W,h:H,fill:"#ffffff"})];hist=[layers.map(cl)]}}
+function add(l){ensure();layers.push(l);sel=l.id;commit();paint();panel()}
+$("aT").onclick=()=>add(T({t:"New text",x:W*.2,y:H*.4,fs:W*.06,fw:800}));
+$("aR").onclick=()=>add(R({x:W*.2,y:H*.4,w:W*.3,h:W*.15,fill:acc(),br:W*.02}));
+$("aC").onclick=()=>add(R({x:W*.3,y:H*.4,w:W*.2,h:W*.2,fill:acc(),br:"50%"}));
+$("aI").onclick=()=>$("addimg").click();
+function readImg(f,cb){
+  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+    const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=im.naturalWidth*k;c.height=im.naturalHeight*k;
+    c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+    cb(c.toDataURL(f.type==="image/png"?"image/png":"image/jpeg",.9),im.naturalWidth/im.naturalHeight)};im.src=r.result};r.readAsDataURL(f);
+}
+$("addimg").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  readImg(f,(src,ar)=>{const w=Math.min(W*.6,W),h=w/ar;add(I({user:1,src,x:(W-w)/2,y:(H-h)/2,w,h}))})};
+$("logo").onchange=e=>{const f=e.target.files[0];if(!f){logoURL="";return}
+  readImg(f,(src,ar)=>{logoURL=src;if(layers.length){const h=W*.09,w=Math.min(W*.25,h*ar);add(I({user:1,src,fit:"contain",x:W-W*.065-w,y:W*.05,w,h}))}})};
+$("blank").onclick=()=>{
+  [W,H]=$("size").value.split("x").map(Number);cur=null;sel=null;
+  layers=[R({locked:1,x:0,y:0,w:W,h:H,fill:"#ffffff"})];hist=[layers.map(cl)];paint();panel();status("Blank canvas ready. Add text, shapes or images from the Add tab.");
+};
+
+async function run(input,keep){
+  if(!sample){status("AI is not available in this view.",true);return}
+  [W,H]=$("size").value.split("x").map(Number);
+  $("gen").disabled=$("edit").disabled=true;status("Generating your design…");
+  try{
+    const d=await sample.json(input+"\nLanguage: "+$("lang").value+"\n"+SCHEMA,{cache:false});
+    if(!d||!d.line1)throw{message:"The AI reply was invalid. Please try again."};
+    await Promise.all([document.fonts.load("600 20px Poppins"),document.fonts.load("800 20px Poppins"),document.fonts.load("40px Anton")]).catch(()=>{});
+    cur=d;layers=buildLayers(d).concat(keep||[]);sel=null;hist=[layers.map(cl)];paint();panel();
+    status("Done! Click any element to edit it.");
+  }catch(e){status(e.code==="not_granted"?"Permission was not granted.":"Error: "+(e.message||e.code),true)}
+  $("gen").disabled=$("edit").disabled=false;
+}
+$("gen").onclick=()=>{const p=$("prompt").value.trim();if(!p){status("Please describe your poster first.",true);return}
+  const b=$("brand").value.trim();run("Poster brief: "+p+(b?"\nBusiness/contact: "+b:""))};
+$("edit").onclick=()=>{const t=$("tweak2").value.trim();if(!t||!cur){status("Please describe the change first.",true);return}
+  run("Current poster JSON: "+JSON.stringify(cur)+"\nApply this change and return the full updated JSON: "+t,layers.filter(l=>l.user))};
+$("dl").onclick=async()=>{
+  if(!window.html2canvas){status("Export library failed to load.",true);return}
+  status("Preparing PNG…");$("sel").style.display="none";
+  try{
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    const c=await html2canvas($("stage"),{width:W,height:H,scale:1,backgroundColor:null,onclone:d=>{const s=d.getElementById("scaler");if(s)s.style.transform="none"}});
+    const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+    const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="webshakti-poster-"+Date.now()+".png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);status("PNG saved.");
+  }catch(e){status(e&&e.code==="declined"?"Download cancelled.":"PNG error: "+(e.message||e),true)}
+  placeSel();
+};
+document.querySelectorAll(".tabbtn").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabbtn").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===b.dataset.p))});
+document.querySelectorAll(".ex").forEach(b=>b.onclick=()=>{$("prompt").value=b.textContent;$("prompt").focus()});
+$("size").onchange=()=>{if(!layers.length)[W,H]=$("size").value.split("x").map(Number);else status("New size applies to your next design.")};
+</script>
+</body>
+</html>
